@@ -1,79 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hyperlink Generator</title>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #0f0f0f; color: #e0e0e0;
-    display: flex; justify-content: center; align-items: center;
-    min-height: 100vh; margin: 0; padding: 20px;
-  }
-  .card {
-    background: #1a1a1a; border: 1px solid #2a2a2a;
-    border-radius: 12px; padding: 32px; width: 100%; max-width: 560px;
-  }
-  h1 { font-size: 22px; margin: 0 0 8px; color: #fff; }
-  .sub { font-size: 13px; color: #888; margin-bottom: 24px; }
-  label { display: block; font-size: 12px; color: #999; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-  input[type="text"] {
-    width: 100%; padding: 12px 14px; font-size: 14px;
-    background: #0f0f0f; border: 1px solid #333; border-radius: 8px;
-    color: #fff; outline: none; transition: border-color 0.2s;
-  }
-  input:focus { border-color: #e63946; }
-  button {
-    width: 100%; margin-top: 16px; padding: 12px;
-    background: #e63946; color: #fff; border: none; border-radius: 8px;
-    font-size: 15px; font-weight: 600; cursor: pointer;
-    transition: background 0.2s;
-  }
-  button:hover { background: #c1121f; }
-  button:disabled { background: #555; cursor: not-allowed; }
-  .result {
-    margin-top: 20px; padding: 14px; background: #0f0f0f;
-    border: 1px solid #2a2a2a; border-radius: 8px;
-    font-size: 14px; word-break: break-all; display: none;
-  }
-  .result.show { display: block; }
-  .result a { color: #4cc9f0; text-decoration: none; }
-  .result a:hover { text-decoration: underline; }
-  .error { color: #ff6b6b; border-color: #5a1a1a; }
-  .copy-hint { font-size: 11px; color: #666; margin-top: 6px; }
-  .md-box {
-    background:#0f0f0f; padding:10px; border-radius:6px;
-    border:1px solid #333; font-family:monospace; font-size:13px;
-    word-break:break-all; color:#4cc9f0; margin-bottom: 10px;
-  }
-  .copy-btn {
-    padding:8px 14px; background:#333; color:#fff; border:none;
-    border-radius:6px; cursor:pointer; font-size:13px; width: auto;
-  }
-  .copy-btn:hover { background: #444; }
-</style>
-</head>
-<body>
-<div class="card">
-  <h1>Hyperlink Generator</h1>
-  <div class="sub">Paste a long URL, shorten it with is.gd</div>
-
-  <label for="url">Long URL</label>
-  <input type="text" id="url" placeholder="https://www.roblox.com/games/..." autocomplete="off">
-
-  <button id="btn" onclick="shorten()">Shorten Link</button>
-
-  <div class="result" id="result"></div>
-</div>
-
-<script>
 async function shorten() {
   const input = document.getElementById('url');
   const btn = document.getElementById('btn');
   const result = document.getElementById('result');
-  const url = input.value.trim();
+  let url = input.value.trim();
 
   result.className = 'result';
   result.innerHTML = '';
@@ -83,6 +12,12 @@ async function shorten() {
     result.textContent = 'Please enter a URL.';
     return;
   }
+
+  // 1. Fix the domain: if it's roblox.ly, swap it to roblox.com
+  if (url.includes('roblox.ly')) {
+    url = url.replace('roblox.ly', 'roblox.com');
+  }
+
   if (!/^https?:\/\//i.test(url)) {
     result.className = 'result show error';
     result.textContent = 'URL must start with http:// or https://';
@@ -101,13 +36,15 @@ async function shorten() {
     const data = await res.json();
 
     if (data.shorturl) {
-      const markdown = `[${data.shorturl}](${url})`;
+      // 2. Format exactly as: [original_link](short_url?/original_link)
+      const markdown = `[${url}](${data.shorturl}?/${url})`;
+
       result.className = 'result show';
       result.innerHTML = `
-        <div style="margin-bottom:6px;color:#888;font-size:12px;">Markdown Link</div>
+        <div style="margin-bottom:6px;color:#888;font-size:12px;">Formatted Link</div>
         <div class="md-box">${markdown}</div>
-        <button class="copy-btn" onclick="copyMarkdown('${markdown.replace(/'/g, "\\'")}')">Copy Markdown</button>
-        <div class="copy-hint">Short link: <a href="${data.shorturl}" target="_blank" rel="noopener">${data.shorturl}</a></div>
+        <button class="copy-btn" onclick="copyMarkdown(this)">Copy Formatted Link</button>
+        <div class="copy-hint">Direct short link: <a href="${data.shorturl}" target="_blank" rel="noopener">${data.shorturl}</a></div>
       `;
     } else {
       throw new Error(data.errormessage || 'Shortening failed');
@@ -121,12 +58,17 @@ async function shorten() {
   }
 }
 
-function copyMarkdown(text) {
-  navigator.clipboard.writeText(text).then(() => {
-    alert('Markdown copied to clipboard');
+function copyMarkdown(btnElement) {
+  // Find the text inside the md-box that is right before the button
+  const textToCopy = btnElement.previousElementSibling.textContent;
+  
+  navigator.clipboard.writeText(textToCopy).then(() => {
+    const originalText = btnElement.textContent;
+    btnElement.textContent = 'Copied!';
+    setTimeout(() => btnElement.textContent = originalText, 2000);
   }).catch(() => {
     const ta = document.createElement('textarea');
-    ta.value = text;
+    ta.value = textToCopy;
     document.body.appendChild(ta);
     ta.select();
     document.execCommand('copy');
@@ -134,6 +76,3 @@ function copyMarkdown(text) {
     alert('Markdown copied to clipboard');
   });
 }
-</script>
-</body>
-</html>
