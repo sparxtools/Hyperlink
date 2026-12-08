@@ -1,0 +1,68 @@
+async function shorten() {
+  const input = document.getElementById('url');
+  const btn = document.getElementById('btn');
+  const result = document.getElementById('result');
+  const url = input.value.trim();
+
+  result.className = 'result';
+  result.innerHTML = '';
+
+  if (!url) {
+    result.className = 'result show error';
+    result.textContent = 'Please enter a URL.';
+    return;
+  }
+  if (!/^https?:\/\//i.test(url)) {
+    result.className = 'result show error';
+    result.textContent = 'URL must start with http:// or https://';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Shortening...';
+
+  try {
+    const res = await fetch('/api/shorten', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url })
+    });
+    const data = await res.json();
+
+    if (data.shorturl) {
+      // ★ Core: generate [short link](original link) format
+      const markdown = `[${data.shorturl}](${url})`;
+
+      result.className = 'result show';
+      result.innerHTML = `
+        <div style="margin-bottom:6px;color:#888;font-size:12px;">Markdown Link</div>
+        <div id="md-output" style="background:#0f0f0f;padding:10px;border-radius:6px;border:1px solid #333;font-family:monospace;font-size:13px;word-break:break-all;color:#4cc9f0;">${markdown}</div>
+        <button onclick="copyMarkdown('${markdown.replace(/'/g, "\\'")}')" style="margin-top:10px;padding:8px 14px;background:#333;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;">Copy Markdown</button>
+        <div style="margin-top:8px;font-size:11px;color:#666;">Short link: <a href="${data.shorturl}" target="_blank" rel="noopener" style="color:#4cc9f0;">${data.shorturl}</a></div>
+      `;
+    } else {
+      throw new Error(data.errormessage || 'Shortening failed');
+    }
+  } catch (err) {
+    result.className = 'result show error';
+    result.textContent = 'Error: ' + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Shorten Link';
+  }
+}
+
+function copyMarkdown(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Markdown copied to clipboard');
+  }).catch(() => {
+    // fallback
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    alert('Markdown copied to clipboard');
+  });
+}
