@@ -10,16 +10,7 @@
   
   body {
     font-family: 'Orbitron', sans-serif;
-    background-color: #050505;
-    background-image: 
-      radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0)),
-      radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0)),
-      radial-gradient(1px 1px at 130px 80px, #ffffff, rgba(0,0,0,0)),
-      radial-gradient(1.5px 1.5px at 160px 120px, #ffffff, rgba(0,0,0,0));
-    background-repeat: repeat;
-    background-size: 200px 200px;
+    background-color: #030303;
     color: #e0e0e0;
     display: flex; 
     flex-direction: column;
@@ -28,6 +19,51 @@
     margin: 0; 
     padding: 40px 20px;
     overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Animated Starry Background */
+  .stars {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 90px 40px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)),
+      radial-gradient(2px 2px at 160px 120px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 220px 200px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 280px 50px, #fff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 320px 180px, #fff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 400px 400px;
+    animation: twinkle 8s infinite alternate, drift 60s linear infinite;
+    opacity: 0.6;
+  }
+
+  .stars2 {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    z-index: -1;
+    background-image: 
+      radial-gradient(1px 1px at 50px 50px, #00e5ff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 150px 150px, #ff0055, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 250px 100px, #fff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 300px 300px;
+    animation: twinkle 5s infinite alternate-reverse, drift 40s linear infinite reverse;
+    opacity: 0.4;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.8; }
+  }
+
+  @keyframes drift {
+    0% { background-position: 0 0; }
+    100% { background-position: 400px 400px; }
   }
 
   /* Massive Logo */
@@ -36,12 +72,19 @@
     max-width: 400px;
     margin-bottom: 30px;
     text-align: center;
+    z-index: 1;
   }
   
   .logo-container img {
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 0 25px rgba(255, 0, 85, 0.4));
+    filter: drop-shadow(0 0 25px rgba(255, 0, 85, 0.5));
+    animation: pulseLogo 3s infinite alternate;
+  }
+
+  @keyframes pulseLogo {
+    0% { filter: drop-shadow(0 0 15px rgba(255, 0, 85, 0.3)); }
+    100% { filter: drop-shadow(0 0 35px rgba(255, 0, 85, 0.8)); }
   }
 
   h1 { 
@@ -52,6 +95,7 @@
     letter-spacing: 2px;
     text-shadow: 0 0 10px rgba(255, 0, 85, 0.8);
     text-align: center;
+    z-index: 1;
   }
   
   .sub { 
@@ -60,17 +104,36 @@
     margin-bottom: 40px; 
     text-align: center;
     letter-spacing: 1px;
+    z-index: 1;
   }
 
   .card {
-    background: rgba(15, 15, 15, 0.9);
+    background: rgba(10, 10, 10, 0.85);
     border: 1px solid #222;
     border-radius: 12px; 
     padding: 32px; 
     width: 100%; 
     max-width: 600px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(255, 0, 85, 0.05);
-    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.9), 0 0 20px rgba(255, 0, 85, 0.05);
+    backdrop-filter: blur(12px);
+    z-index: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Subtle neon line across top of card */
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ff0055, transparent);
+    animation: scan 3s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
   }
 
   label { 
@@ -86,7 +149,7 @@
     width: 100%; 
     padding: 14px 16px; 
     font-size: 14px;
-    background: #0a0a0a; 
+    background: #050505; 
     border: 1px solid #333; 
     border-radius: 8px;
     color: #fff; 
@@ -104,7 +167,7 @@
     width: 100%; 
     margin-top: 20px; 
     padding: 14px;
-    background: linear-gradient(90deg, #111, #222);
+    background: linear-gradient(90deg, #111, #1a1a1a);
     color: #fff; 
     border: 1px solid #ff0055; 
     border-radius: 8px;
@@ -115,12 +178,19 @@
     text-transform: uppercase;
     letter-spacing: 2px;
     font-family: 'Orbitron', sans-serif;
+    position: relative;
+    overflow: hidden;
   }
   
   button:hover { 
     background: #ff0055; 
-    box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+    box-shadow: 0 0 25px rgba(255, 0, 85, 0.6);
     color: #fff;
+    transform: translateY(-2px);
+  }
+
+  button:active {
+    transform: translateY(0);
   }
   
   button:disabled { 
@@ -129,12 +199,13 @@
     color: #555;
     cursor: not-allowed; 
     box-shadow: none;
+    transform: none;
   }
 
   .result {
     margin-top: 24px; 
     padding: 16px; 
-    background: #0a0a0a;
+    background: #050505;
     border: 1px solid #222; 
     border-radius: 8px;
     font-size: 14px; 
@@ -142,7 +213,13 @@
     display: none;
   }
   
-  .result.show { display: block; }
+  .result.show { display: block; animation: fadeIn 0.4s ease-out; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .error { color: #ff6b6b; border-color: #5a1a1a; }
   
   .md-box {
@@ -188,6 +265,10 @@
 </head>
 <body>
 
+<!-- Animated Stars -->
+<div class="stars"></div>
+<div class="stars2"></div>
+
 <div class="logo-container">
   <img src="logo.png" alt="Immortal x Shockify Logo">
 </div>
@@ -197,7 +278,7 @@
 
 <div class="card">
   <label for="url">Paste Long URL</label>
-  <input type="text" id="url" placeholder="https://www.roblox.ly/games/..." autocomplete="off">
+  <input type="text" id="url" placeholder="Paste any URL here..." autocomplete="off">
 
   <button id="btn" onclick="shorten()">Generate Link</button>
 
@@ -222,31 +303,37 @@ async function shorten() {
     return;
   }
 
-  // 1. CLEAN THE DOMAIN: Remove ".ly" from roblox to make it work, preserving everything else.
-  let disguisedUrl = url;
-  if (disguisedUrl.includes('roblox.ly')) {
-      disguisedUrl = disguisedUrl.replace('roblox.ly', 'roblox.com');
+  // 1. Ensure the URL has a protocol for the API to work, but DON'T alter the rest
+  let apiUrl = url;
+  if (!apiUrl.startsWith('http://') && !apiUrl.startsWith('https://')) {
+      apiUrl = 'https://' + apiUrl;
   }
 
   btn.disabled = true;
   btn.textContent = 'Processing...';
 
   try {
-    // Send the cleaned URL to the API to generate a real is.gd short link
+    // Send the exact working URL to the API to generate a real is.gd short link
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: disguisedUrl })
+      body: JSON.stringify({ url: apiUrl })
     });
     
     const data = await res.json();
 
     if (data.shorturl) {
-      // 2. STRIP COLON: Match the exact format you requested ([https//...](short?/https//...))
-      const urlNoColon = disguisedUrl.replace('https://', 'https//').replace('http://', 'http//');
+      // 2. STRIP COLON: Format exactly as [https//...](short?/https//...)
+      // We use the original pasted url here, just removing the colon.
+      let displayUrl = url;
+      if (displayUrl.startsWith('https://')) {
+          displayUrl = displayUrl.replace('https://', 'https//');
+      } else if (displayUrl.startsWith('http://')) {
+          displayUrl = displayUrl.replace('http://', 'http//');
+      }
 
-      // 3. BUILD STRING: [disguised_link](short_url?/disguised_link)
-      const markdown = `[${urlNoColon}](${data.shorturl}?/${urlNoColon})`;
+      // 3. BUILD STRING
+      const markdown = `[${displayUrl}](${data.shorturl}?/${displayUrl})`;
 
       result.className = 'result show';
       result.innerHTML = `
