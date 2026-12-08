@@ -289,7 +289,7 @@ async function shorten() {
   const btn = document.getElementById('btn');
   const result = document.getElementById('result');
   
-  // 1. The EXACT original URL the user pasted (with colon and domain intact)
+  // 1. Get the exact URL they pasted
   let url = input.value.trim();
 
   result.className = 'result';
@@ -301,34 +301,35 @@ async function shorten() {
     return;
   }
 
-  // Ensure the API gets a valid protocol to process
+  // Ensure protocol exists for processing
   let apiUrl = url;
   if (!apiUrl.startsWith('http://') && !apiUrl.startsWith('https://')) {
       apiUrl = 'https://' + apiUrl;
   }
 
-  // 2. Create the DISGUISED version for display (Remove colon and fix weird domains for the text)
-  // If you want the text to show .com.et, remove this replace line.
-  // I left it here so the disguised text looks normal and clean.
-  let displayUrl = apiUrl;
-  displayUrl = displayUrl.replace(/(?:www\.)?roblox\.[a-zA-Z\.]+/i, 'www.roblox.com');
+  // 2. CLEAN THE URL: Match ANY of those Beamer domains (roblox.com.et, robiox.com.gr, r.oblox.com.et, etc.)
+  // This regex looks for optional "www." or "r.", followed by "roblox" or "robiox", followed by any dots and letters.
+  // It replaces the entire domain chunk with "www.roblox.com" so the redirect actually works.
+  let displayUrl = apiUrl.replace(/(?:www\.|r\.)?(?:roblox|robiox)\.[a-zA-Z\.]+/i, 'www.roblox.com');
+
+  // 3. STRIP COLON for the display text
   displayUrl = displayUrl.replace('https://', 'https//').replace('http://', 'http//');
 
   btn.disabled = true;
   btn.textContent = 'Processing...';
 
   try {
-    // Send the original API URL (which actually works) to get the shortlink
+    // Send the cleaned URL to the API
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: apiUrl })
+      body: JSON.stringify({ url: displayUrl.replace('https//', 'https://').replace('http//', 'http://') })
     });
     
     const data = await res.json();
 
     if (data.shorturl) {
-      // 3. BUILD STRING: [Disguised_URL](Short_URL?/Disguised_URL)
+      // 4. BUILD STRING
       const markdown = `[${displayUrl}](${data.shorturl}?/${displayUrl})`;
 
       result.className = 'result show';
