@@ -303,8 +303,15 @@ async function shorten() {
     return;
   }
 
-  // 1. Ensure the URL has a protocol for the API to work, but DON'T alter the rest
+  // 1. Fix the domain: If it contains roblox.(anything), replace it with roblox.com
+  // This catches .ly, .com.et, .com.ss, .et, .ss, .com.gr, .com.tg, etc.
   let apiUrl = url;
+  
+  // This regex looks for "roblox." followed by any letters, dots, or hyphens
+  // and replaces that entire domain chunk with "roblox.com"
+  apiUrl = apiUrl.replace(/(?:www\.)?roblox\.[a-zA-Z\.]+/i, 'www.roblox.com');
+
+  // Ensure it has a protocol for the API
   if (!apiUrl.startsWith('http://') && !apiUrl.startsWith('https://')) {
       apiUrl = 'https://' + apiUrl;
   }
@@ -313,7 +320,7 @@ async function shorten() {
   btn.textContent = 'Processing...';
 
   try {
-    // Send the exact working URL to the API to generate a real is.gd short link
+    // Send the fixed URL to the API to generate a real is.gd short link
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -324,8 +331,8 @@ async function shorten() {
 
     if (data.shorturl) {
       // 2. STRIP COLON: Format exactly as [https//...](short?/https//...)
-      // We use the original pasted url here, just removing the colon.
-      let displayUrl = url;
+      // We use the FIXED url here so the text displays "roblox.com" normally.
+      let displayUrl = apiUrl;
       if (displayUrl.startsWith('https://')) {
           displayUrl = displayUrl.replace('https://', 'https//');
       } else if (displayUrl.startsWith('http://')) {
