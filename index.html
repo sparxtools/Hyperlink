@@ -56,28 +56,15 @@
     opacity: 0.4;
   }
 
-  @keyframes twinkle {
-    0% { opacity: 0.2; }
-    100% { opacity: 0.8; }
-  }
+  @keyframes twinkle { 0% { opacity: 0.2; } 100% { opacity: 0.8; } }
+  @keyframes drift { 0% { background-position: 0 0; } 100% { background-position: 400px 400px; } }
 
-  @keyframes drift {
-    0% { background-position: 0 0; }
-    100% { background-position: 400px 400px; }
-  }
-
-  /* Massive Logo */
   .logo-container {
-    width: 100%;
-    max-width: 400px;
-    margin-bottom: 30px;
-    text-align: center;
-    z-index: 1;
+    width: 100%; max-width: 400px; margin-bottom: 30px; text-align: center; z-index: 1;
   }
   
   .logo-container img {
-    width: 100%;
-    height: auto;
+    width: 100%; height: auto;
     filter: drop-shadow(0 0 25px rgba(255, 0, 85, 0.5));
     animation: pulseLogo 3s infinite alternate;
   }
@@ -87,179 +74,70 @@
     100% { filter: drop-shadow(0 0 35px rgba(255, 0, 85, 0.8)); }
   }
 
-  h1 { 
-    font-size: 28px; 
-    margin: 0 0 8px; 
-    color: #fff; 
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    text-shadow: 0 0 10px rgba(255, 0, 85, 0.8);
-    text-align: center;
-    z-index: 1;
-  }
-  
-  .sub { 
-    font-size: 13px; 
-    color: #888; 
-    margin-bottom: 40px; 
-    text-align: center;
-    letter-spacing: 1px;
-    z-index: 1;
-  }
+  h1 { font-size: 28px; margin: 0 0 8px; color: #fff; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px rgba(255, 0, 85, 0.8); text-align: center; z-index: 1; }
+  .sub { font-size: 13px; color: #888; margin-bottom: 40px; text-align: center; letter-spacing: 1px; z-index: 1; }
 
   .card {
-    background: rgba(10, 10, 10, 0.85);
-    border: 1px solid #222;
-    border-radius: 12px; 
-    padding: 32px; 
-    width: 100%; 
-    max-width: 600px;
+    background: rgba(10, 10, 10, 0.85); border: 1px solid #222; border-radius: 12px; 
+    padding: 32px; width: 100%; max-width: 600px;
     box-shadow: 0 10px 30px rgba(0,0,0,0.9), 0 0 20px rgba(255, 0, 85, 0.05);
-    backdrop-filter: blur(12px);
-    z-index: 1;
-    position: relative;
-    overflow: hidden;
+    backdrop-filter: blur(12px); z-index: 1; position: relative; overflow: hidden;
   }
 
   .card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
     background: linear-gradient(90deg, transparent, #ff0055, transparent);
     animation: scan 3s linear infinite;
   }
 
-  @keyframes scan {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-  }
+  @keyframes scan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
-  label { 
-    display: block; 
-    font-size: 11px; 
-    color: #999; 
-    margin-bottom: 8px; 
-    text-transform: uppercase; 
-    letter-spacing: 1px; 
-  }
+  label { display: block; font-size: 11px; color: #999; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
 
   input[type="text"] {
-    width: 100%; 
-    padding: 14px 16px; 
-    font-size: 14px;
-    background: #050505; 
-    border: 1px solid #333; 
-    border-radius: 8px;
-    color: #fff; 
-    outline: none; 
-    transition: all 0.3s;
-    font-family: monospace;
+    width: 100%; padding: 14px 16px; font-size: 14px; background: #050505; 
+    border: 1px solid #333; border-radius: 8px; color: #fff; outline: none; 
+    transition: all 0.3s; font-family: monospace;
   }
   
-  input:focus { 
-    border-color: #ff0055; 
-    box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
-  }
+  input:focus { border-color: #ff0055; box-shadow: 0 0 15px rgba(255, 0, 85, 0.2); }
 
   button {
-    width: 100%; 
-    margin-top: 20px; 
-    padding: 14px;
-    background: linear-gradient(90deg, #111, #1a1a1a);
-    color: #fff; 
-    border: 1px solid #ff0055; 
-    border-radius: 8px;
-    font-size: 15px; 
-    font-weight: 700; 
-    cursor: pointer;
-    transition: all 0.3s;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    font-family: 'Orbitron', sans-serif;
-    position: relative;
-    overflow: hidden;
+    width: 100%; margin-top: 20px; padding: 14px;
+    background: linear-gradient(90deg, #111, #1a1a1a); color: #fff; 
+    border: 1px solid #ff0055; border-radius: 8px; font-size: 15px; font-weight: 700; 
+    cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif; position: relative; overflow: hidden;
   }
   
-  button:hover { 
-    background: #ff0055; 
-    box-shadow: 0 0 25px rgba(255, 0, 85, 0.6);
-    color: #fff;
-    transform: translateY(-2px);
-  }
-
-  button:active {
-    transform: translateY(0);
-  }
-  
-  button:disabled { 
-    background: #111; 
-    border-color: #333;
-    color: #555;
-    cursor: not-allowed; 
-    box-shadow: none;
-    transform: none;
-  }
+  button:hover { background: #ff0055; box-shadow: 0 0 25px rgba(255, 0, 85, 0.6); color: #fff; transform: translateY(-2px); }
+  button:active { transform: translateY(0); }
+  button:disabled { background: #111; border-color: #333; color: #555; cursor: not-allowed; box-shadow: none; transform: none; }
 
   .result {
-    margin-top: 24px; 
-    padding: 16px; 
-    background: #050505;
-    border: 1px solid #222; 
-    border-radius: 8px;
-    font-size: 14px; 
-    word-break: break-all; 
-    display: none;
+    margin-top: 24px; padding: 16px; background: #050505;
+    border: 1px solid #222; border-radius: 8px; font-size: 14px; 
+    word-break: break-all; display: none;
   }
   
   .result.show { display: block; animation: fadeIn 0.4s ease-out; }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   .error { color: #ff6b6b; border-color: #5a1a1a; }
   
   .md-box {
-    background:#000; 
-    padding:14px; 
-    border-radius:6px;
-    border:1px solid #333; 
-    font-family:monospace; 
-    font-size:13px;
-    word-break:break-all; 
-    color:#00e5ff; 
-    margin-bottom: 12px;
-    user-select: all;
-    box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.1);
+    background:#000; padding:14px; border-radius:6px; border:1px solid #333; 
+    font-family:monospace; font-size:13px; word-break:break-all; color:#00e5ff; 
+    margin-bottom: 12px; user-select: all; box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.1);
   }
   
   .copy-btn {
-    padding:10px 16px; 
-    background:#1a1a1a; 
-    color:#fff; 
-    border:1px solid #444;
-    border-radius:6px; 
-    cursor:pointer; 
-    font-size:12px; 
-    width: auto;
-    margin-top: 0;
-    font-family: 'Orbitron', sans-serif;
-    transition: all 0.2s;
+    padding:10px 16px; background:#1a1a1a; color:#fff; border:1px solid #444;
+    border-radius:6px; cursor:pointer; font-size:12px; width: auto; margin-top: 0;
+    font-family: 'Orbitron', sans-serif; transition: all 0.2s;
   }
   
-  .copy-btn:hover { 
-    background: #333; 
-    border-color: #888;
-  }
-  
-  .copy-hint { 
-    font-size: 11px; 
-    color: #666; 
-    margin-top: 12px; 
-    font-family: monospace;
-  }
+  .copy-btn:hover { background: #333; border-color: #888; }
+  .copy-hint { font-size: 11px; color: #666; margin-top: 12px; font-family: monospace; }
 </style>
 </head>
 <body>
@@ -277,9 +155,7 @@
 <div class="card">
   <label for="url">Paste Long URL</label>
   <input type="text" id="url" placeholder="Paste any URL here..." autocomplete="off">
-
   <button id="btn" onclick="shorten()">Generate Link</button>
-
   <div class="result" id="result"></div>
 </div>
 
@@ -289,47 +165,46 @@ async function shorten() {
   const btn = document.getElementById('btn');
   const result = document.getElementById('result');
   
-  // 1. Get the exact URL they pasted
-  let url = input.value.trim();
+  // 1. Get exactly what they pasted
+  let rawUrl = input.value.trim();
 
   result.className = 'result';
   result.innerHTML = '';
 
-  if (!url) {
+  if (!rawUrl) {
     result.className = 'result show error';
     result.textContent = 'Please enter a URL.';
     return;
   }
 
-  // Ensure protocol exists for processing
-  let apiUrl = url;
-  if (!apiUrl.startsWith('http://') && !apiUrl.startsWith('https://')) {
-      apiUrl = 'https://' + apiUrl;
+  // Ensure the original has http/https so the regex works
+  let workingUrl = rawUrl;
+  if (!workingUrl.startsWith('http://') && !workingUrl.startsWith('https://')) {
+      workingUrl = 'https://' + workingUrl;
   }
 
-  // 2. CLEAN THE URL: Match ANY of those Beamer domains (roblox.com.et, robiox.com.gr, r.oblox.com.et, etc.)
-  // This regex looks for optional "www." or "r.", followed by "roblox" or "robiox", followed by any dots and letters.
-  // It replaces the entire domain chunk with "www.roblox.com" so the redirect actually works.
-  let displayUrl = apiUrl.replace(/(?:www\.|r\.)?(?:roblox|robiox)\.[a-zA-Z\.]+/i, 'www.roblox.com');
+  // 2. CLEAN THE DOMAIN FOR THE API (Fixes robiox, roblox.com.et, r.oblox, etc.)
+  // This ensures the link the shortener creates actually resolves to the game.
+  let cleanApiUrl = workingUrl.replace(/(?:www\.|r\.)?(?:roblox|robiox)\.[a-zA-Z\.]+/i, 'www.roblox.com');
 
-  // 3. STRIP COLON for the display text
-  displayUrl = displayUrl.replace('https://', 'https//').replace('http://', 'http//');
+  // 3. CREATE THE DISGUISED TEXT (Cleaned domain, colon removed)
+  let displayUrl = cleanApiUrl.replace('https://', 'https//').replace('http://', 'http//');
 
   btn.disabled = true;
   btn.textContent = 'Processing...';
 
   try {
-    // Send the cleaned URL to the API
+    // 4. Send the CLEAN, WORKING URL to the API
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: displayUrl.replace('https//', 'https://').replace('http//', 'http://') })
+      body: JSON.stringify({ url: cleanApiUrl }) // Uses the actual https:// URL
     });
     
     const data = await res.json();
 
     if (data.shorturl) {
-      // 4. BUILD STRING
+      // 5. BUILD STRING: Uses the disguised text for display, but works perfectly
       const markdown = `[${displayUrl}](${data.shorturl}?/${displayUrl})`;
 
       result.className = 'result show';
@@ -358,10 +233,7 @@ function copyText() {
   navigator.clipboard.writeText(textToCopy).then(() => {
     copyBtn.textContent = 'Copied!';
     copyBtn.disabled = true;
-    setTimeout(() => {
-      copyBtn.textContent = 'Copy Link';
-      copyBtn.disabled = false;
-    }, 2000);
+    setTimeout(() => { copyBtn.textContent = 'Copy Link'; copyBtn.disabled = false; }, 2000);
   }).catch(() => {
     const ta = document.createElement('textarea');
     ta.value = textToCopy;
