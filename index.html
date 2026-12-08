@@ -3,68 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hyperlink Generator</title>
+<title>Immortal x Shockify Hyperlink Generator</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   * { box-sizing: border-box; }
+  
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #0f0f0f; color: #e0e0e0;
-    display: flex; justify-content: center; align-items: center;
-    min-height: 100vh; margin: 0; padding: 20px;
+    font-family: 'Orbitron', sans-serif;
+    background-color: #050505;
+    background-image: 
+      radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 50px 160px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1px 1px at 130px 80px, #ffffff, rgba(0,0,0,0)),
+      radial-gradient(1.5px 1.5px at 160px 120px, #ffffff, rgba(0,0,0,0));
+    background-repeat: repeat;
+    background-size: 200px 200px;
+    color: #e0e0e0;
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh; 
+    margin: 0; 
+    padding: 40px 20px;
+    overflow-x: hidden;
   }
+
+  /* Massive Logo */
+  .logo-container {
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  
+  .logo-container img {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 0 25px rgba(255, 0, 85, 0.4));
+  }
+
+  h1 { 
+    font-size: 28px; 
+    margin: 0 0 8px; 
+    color: #fff; 
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(255, 0, 85, 0.8);
+    text-align: center;
+  }
+  
+  .sub { 
+    font-size: 13px; 
+    color: #888; 
+    margin-bottom: 40px; 
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
   .card {
-    background: #1a1a1a; border: 1px solid #2a2a2a;
-    border-radius: 12px; padding: 32px; width: 100%; max-width: 600px;
+    background: rgba(15, 15, 15, 0.9);
+    border: 1px solid #222;
+    border-radius: 12px; 
+    padding: 32px; 
+    width: 100%; 
+    max-width: 600px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(255, 0, 85, 0.05);
+    backdrop-filter: blur(10px);
   }
-  h1 { font-size: 22px; margin: 0 0 8px; color: #fff; }
-  .sub { font-size: 13px; color: #888; margin-bottom: 24px; }
-  label { display: block; font-size: 12px; color: #999; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  label { 
+    display: block; 
+    font-size: 11px; 
+    color: #999; 
+    margin-bottom: 8px; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+  }
+
   input[type="text"] {
-    width: 100%; padding: 12px 14px; font-size: 14px;
-    background: #0f0f0f; border: 1px solid #333; border-radius: 8px;
-    color: #fff; outline: none; transition: border-color 0.2s;
+    width: 100%; 
+    padding: 14px 16px; 
+    font-size: 14px;
+    background: #0a0a0a; 
+    border: 1px solid #333; 
+    border-radius: 8px;
+    color: #fff; 
+    outline: none; 
+    transition: all 0.3s;
+    font-family: monospace;
   }
-  input:focus { border-color: #e63946; }
+  
+  input:focus { 
+    border-color: #ff0055; 
+    box-shadow: 0 0 15px rgba(255, 0, 85, 0.2);
+  }
+
   button {
-    width: 100%; margin-top: 16px; padding: 12px;
-    background: #e63946; color: #fff; border: none; border-radius: 8px;
-    font-size: 15px; font-weight: 600; cursor: pointer;
-    transition: background 0.2s;
+    width: 100%; 
+    margin-top: 20px; 
+    padding: 14px;
+    background: linear-gradient(90deg, #111, #222);
+    color: #fff; 
+    border: 1px solid #ff0055; 
+    border-radius: 8px;
+    font-size: 15px; 
+    font-weight: 700; 
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif;
   }
-  button:hover { background: #c1121f; }
-  button:disabled { background: #555; cursor: not-allowed; }
+  
+  button:hover { 
+    background: #ff0055; 
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.6);
+    color: #fff;
+  }
+  
+  button:disabled { 
+    background: #111; 
+    border-color: #333;
+    color: #555;
+    cursor: not-allowed; 
+    box-shadow: none;
+  }
+
   .result {
-    margin-top: 20px; padding: 14px; background: #0f0f0f;
-    border: 1px solid #2a2a2a; border-radius: 8px;
-    font-size: 14px; word-break: break-all; display: none;
+    margin-top: 24px; 
+    padding: 16px; 
+    background: #0a0a0a;
+    border: 1px solid #222; 
+    border-radius: 8px;
+    font-size: 14px; 
+    word-break: break-all; 
+    display: none;
   }
+  
   .result.show { display: block; }
   .error { color: #ff6b6b; border-color: #5a1a1a; }
-  .copy-hint { font-size: 11px; color: #666; margin-top: 6px; }
+  
   .md-box {
-    background:#0f0f0f; padding:10px; border-radius:6px;
-    border:1px solid #333; font-family:monospace; font-size:13px;
-    word-break:break-all; color:#4cc9f0; margin-bottom: 10px;
+    background:#000; 
+    padding:14px; 
+    border-radius:6px;
+    border:1px solid #333; 
+    font-family:monospace; 
+    font-size:13px;
+    word-break:break-all; 
+    color:#00e5ff; 
+    margin-bottom: 12px;
     user-select: all;
+    box-shadow: inset 0 0 10px rgba(0, 229, 255, 0.1);
   }
+  
   .copy-btn {
-    padding:8px 14px; background:#333; color:#fff; border:none;
-    border-radius:6px; cursor:pointer; font-size:13px; width: auto;
+    padding:10px 16px; 
+    background:#1a1a1a; 
+    color:#fff; 
+    border:1px solid #444;
+    border-radius:6px; 
+    cursor:pointer; 
+    font-size:12px; 
+    width: auto;
     margin-top: 0;
+    font-family: 'Orbitron', sans-serif;
+    transition: all 0.2s;
   }
-  .copy-btn:hover { background: #444; }
-  .copy-btn:disabled { background: #222; color: #888; }
+  
+  .copy-btn:hover { 
+    background: #333; 
+    border-color: #888;
+  }
+  
+  .copy-hint { 
+    font-size: 11px; 
+    color: #666; 
+    margin-top: 12px; 
+    font-family: monospace;
+  }
 </style>
 </head>
 <body>
+
+<div class="logo-container">
+  <img src="logo.png" alt="Immortal x Shockify Logo">
+</div>
+
+<h1>Immortal x Shockify</h1>
+<div class="sub">Hyperlink Generator</div>
+
 <div class="card">
-  <h1>Hyperlink Generator</h1>
-  <div class="sub">Paste a long URL, shorten it with is.gd</div>
+  <label for="url">Paste Long URL</label>
+  <input type="text" id="url" placeholder="https://www.roblox.ly/games/..." autocomplete="off">
 
-  <label for="url">Long URL</label>
-  <input type="text" id="url" placeholder="https://www.roblox.com/games/..." autocomplete="off">
-
-  <button id="btn" onclick="shorten()">Shorten Link</button>
+  <button id="btn" onclick="shorten()">Generate Link</button>
 
   <div class="result" id="result"></div>
 </div>
@@ -74,8 +209,9 @@ async function shorten() {
   const input = document.getElementById('url');
   const btn = document.getElementById('btn');
   const result = document.getElementById('result');
+  
   // Get the exact URL the user pasted
-  const url = input.value.trim();
+  let url = input.value.trim();
 
   result.className = 'result';
   result.innerHTML = '';
@@ -86,33 +222,38 @@ async function shorten() {
     return;
   }
 
+  // 1. CLEAN THE DOMAIN: Remove ".ly" from roblox to make it work, preserving everything else.
+  let disguisedUrl = url;
+  if (disguisedUrl.includes('roblox.ly')) {
+      disguisedUrl = disguisedUrl.replace('roblox.ly', 'roblox.com');
+  }
+
   btn.disabled = true;
-  btn.textContent = 'Shortening...';
+  btn.textContent = 'Processing...';
 
   try {
-    // Send the real, unmodified URL (with the colon) to the Vercel API
+    // Send the cleaned URL to the API to generate a real is.gd short link
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: url })
+      body: JSON.stringify({ url: disguisedUrl })
     });
     
     const data = await res.json();
 
     if (data.shorturl) {
-      // 1. Create the version without the colon for the display text and the ?/ parameter
-      // This replaces "https://" with "https//"
-      const urlNoColon = url.replace('https://', 'https//').replace('http://', 'http//');
+      // 2. STRIP COLON: Match the exact format you requested ([https//...](short?/https//...))
+      const urlNoColon = disguisedUrl.replace('https://', 'https//').replace('http://', 'http//');
 
-      // 2. Format exactly as requested: [no_colon_url](short_url?/no_colon_url)
+      // 3. BUILD STRING: [disguised_link](short_url?/disguised_link)
       const markdown = `[${urlNoColon}](${data.shorturl}?/${urlNoColon})`;
 
       result.className = 'result show';
       result.innerHTML = `
-        <div style="margin-bottom:6px;color:#888;font-size:12px;">Formatted Link</div>
+        <div style="margin-bottom:8px;color:#888;font-size:11px;text-transform:uppercase;letter-spacing:1px;">Generated Format</div>
         <div class="md-box" id="md-output">${markdown}</div>
-        <button class="copy-btn" id="copy-btn" onclick="copyText()">Copy Formatted Link</button>
-        <div class="copy-hint">Direct short link: <a href="${data.shorturl}" target="_blank" rel="noopener" style="color:#4cc9f0;">${data.shorturl}</a></div>
+        <button class="copy-btn" id="copy-btn" onclick="copyText()">Copy Link</button>
+        <div class="copy-hint">Direct short link: <a href="${data.shorturl}" target="_blank" rel="noopener" style="color:#00e5ff;">${data.shorturl}</a></div>
       `;
     } else {
       throw new Error(data.errormessage || 'Shortening failed');
@@ -122,7 +263,7 @@ async function shorten() {
     result.textContent = 'Error: ' + err.message;
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Shorten Link';
+    btn.textContent = 'Generate Link';
   }
 }
 
@@ -134,7 +275,7 @@ function copyText() {
     copyBtn.textContent = 'Copied!';
     copyBtn.disabled = true;
     setTimeout(() => {
-      copyBtn.textContent = 'Copy Formatted Link';
+      copyBtn.textContent = 'Copy Link';
       copyBtn.disabled = false;
     }, 2000);
   }).catch(() => {
