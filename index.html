@@ -74,7 +74,8 @@ async function shorten() {
   const input = document.getElementById('url');
   const btn = document.getElementById('btn');
   const result = document.getElementById('result');
-  let url = input.value.trim();
+  // Get the exact URL the user pasted, no modifications
+  const url = input.value.trim();
 
   result.className = 'result';
   result.innerHTML = '';
@@ -85,30 +86,21 @@ async function shorten() {
     return;
   }
 
-  // Fix the domain: if it's roblox.ly, swap it to roblox.com
-  if (url.includes('roblox.ly')) {
-    url = url.replace('roblox.ly', 'roblox.com');
-  }
-
-  if (!/^https?:\/\//i.test(url)) {
-    result.className = 'result show error';
-    result.textContent = 'URL must start with http:// or https://';
-    return;
-  }
-
   btn.disabled = true;
   btn.textContent = 'Shortening...';
 
   try {
+    // Send the exact URL to the Vercel API
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url })
+      body: JSON.stringify({ url: url })
     });
+    
     const data = await res.json();
 
     if (data.shorturl) {
-      // Format exactly as: [original_link](short_url?/original_link)
+      // Format exactly as requested: [original_url](short_url?/original_url)
       const markdown = `[${url}](${data.shorturl}?/${url})`;
 
       result.className = 'result show';
@@ -133,7 +125,7 @@ async function shorten() {
 function copyText() {
   const textToCopy = document.getElementById('md-output').textContent;
   const copyBtn = document.getElementById('copy-btn');
-
+  
   navigator.clipboard.writeText(textToCopy).then(() => {
     copyBtn.textContent = 'Copied!';
     copyBtn.disabled = true;
@@ -142,20 +134,13 @@ function copyText() {
       copyBtn.disabled = false;
     }, 2000);
   }).catch(() => {
-    // Fallback for older browsers
     const ta = document.createElement('textarea');
     ta.value = textToCopy;
     document.body.appendChild(ta);
     ta.select();
     document.execCommand('copy');
     document.body.removeChild(ta);
-    
     copyBtn.textContent = 'Copied!';
-    copyBtn.disabled = true;
-    setTimeout(() => {
-      copyBtn.textContent = 'Copy Formatted Link';
-      copyBtn.disabled = false;
-    }, 2000);
   });
 }
 </script>
