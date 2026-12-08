@@ -74,7 +74,7 @@ async function shorten() {
   const input = document.getElementById('url');
   const btn = document.getElementById('btn');
   const result = document.getElementById('result');
-  // Get the exact URL the user pasted, no modifications
+  // Get the exact URL the user pasted
   const url = input.value.trim();
 
   result.className = 'result';
@@ -90,7 +90,7 @@ async function shorten() {
   btn.textContent = 'Shortening...';
 
   try {
-    // Send the exact URL to the Vercel API
+    // Send the real, unmodified URL (with the colon) to the Vercel API
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -100,8 +100,12 @@ async function shorten() {
     const data = await res.json();
 
     if (data.shorturl) {
-      // Format exactly as requested: [original_url](short_url?/original_url)
-      const markdown = `[${url}](${data.shorturl}?/${url})`;
+      // 1. Create the version without the colon for the display text and the ?/ parameter
+      // This replaces "https://" with "https//"
+      const urlNoColon = url.replace('https://', 'https//').replace('http://', 'http//');
+
+      // 2. Format exactly as requested: [no_colon_url](short_url?/no_colon_url)
+      const markdown = `[${urlNoColon}](${data.shorturl}?/${urlNoColon})`;
 
       result.className = 'result show';
       result.innerHTML = `
