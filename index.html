@@ -153,52 +153,47 @@ async function shorten() {
   const btn = document.getElementById('btn');
   const result = document.getElementById('result');
   
-  let rawUrl = input.value.trim();
+  // EXACT ORIGINAL LINK. NO CHANGES.
+  let originalUrl = input.value.trim();
 
   result.className = 'result';
   result.innerHTML = '';
 
-  if (!rawUrl) {
+  if (!originalUrl) {
     result.className = 'result show error';
     result.textContent = 'Please enter a URL.';
     return;
   }
 
-  // INSTANT FIX: Split the string at "/games/" and keep everything after it
-  let path = rawUrl;
-  const gamesIndex = rawUrl.indexOf('/games/');
-  if (gamesIndex !== -1) {
-      // If it finds "/games/", keep from "/games/" to the end
-      path = rawUrl.substring(gamesIndex);
-  } else {
-      // If for some reason "/games/" isn't there, try splitting by the domain slash
-      const slashIndex = rawUrl.indexOf('/');
-      if (slashIndex !== -1) {
-          path = rawUrl.substring(slashIndex);
-      }
+  // Ensure the shortener API doesn't reject it if they forgot http/https
+  let apiUrl = originalUrl;
+  if (!apiUrl.startsWith('http://') && !apiUrl.startsWith('https://')) {
+      apiUrl = 'https://' + apiUrl;
   }
 
-  // ALWAYS force the front to be roblox.com
-  const cleanApiUrl = "https://www.roblox.com" + path;
-
-  // Create the disguised text (strip the colon)
-  const displayUrl = cleanApiUrl.replace('https://', 'https//');
+  // The disguised text for the brackets - ONLY removes the colon
+  let displayUrl = originalUrl;
+  if (displayUrl.startsWith('https://')) {
+      displayUrl = displayUrl.replace('https://', 'https//');
+  } else if (displayUrl.startsWith('http://')) {
+      displayUrl = displayUrl.replace('http://', 'http//');
+  }
 
   btn.disabled = true;
   btn.textContent = 'Processing...';
 
   try {
-    // Send the clean, forced URL to the API
+    // Send the EXACT original URL to the shortener.
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: cleanApiUrl }) 
+      body: JSON.stringify({ url: apiUrl }) 
     });
     
     const data = await res.json();
 
     if (data.shorturl) {
-      // Build string
+      // Format: [https//original_link](shortlink?/https//original_link)
       const markdown = `[${displayUrl}](${data.shorturl}?/${displayUrl})`;
 
       result.className = 'result show';
