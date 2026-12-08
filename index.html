@@ -121,7 +121,6 @@
     overflow: hidden;
   }
 
-  /* Subtle neon line across top of card */
   .card::before {
     content: '';
     position: absolute;
@@ -265,7 +264,6 @@
 </head>
 <body>
 
-<!-- Animated Stars -->
 <div class="stars"></div>
 <div class="stars2"></div>
 
@@ -291,7 +289,7 @@ async function shorten() {
   const btn = document.getElementById('btn');
   const result = document.getElementById('result');
   
-  // Get the exact URL the user pasted
+  // 1. The EXACT original URL the user pasted (with colon and domain intact)
   let url = input.value.trim();
 
   result.className = 'result';
@@ -303,24 +301,24 @@ async function shorten() {
     return;
   }
 
-  // 1. Fix the domain: If it contains roblox.(anything), replace it with roblox.com
-  // This catches .ly, .com.et, .com.ss, .et, .ss, .com.gr, .com.tg, etc.
+  // Ensure the API gets a valid protocol to process
   let apiUrl = url;
-  
-  // This regex looks for "roblox." followed by any letters, dots, or hyphens
-  // and replaces that entire domain chunk with "roblox.com"
-  apiUrl = apiUrl.replace(/(?:www\.)?roblox\.[a-zA-Z\.]+/i, 'www.roblox.com');
-
-  // Ensure it has a protocol for the API
   if (!apiUrl.startsWith('http://') && !apiUrl.startsWith('https://')) {
       apiUrl = 'https://' + apiUrl;
   }
+
+  // 2. Create the DISGUISED version for display (Remove colon and fix weird domains for the text)
+  // If you want the text to show .com.et, remove this replace line.
+  // I left it here so the disguised text looks normal and clean.
+  let displayUrl = apiUrl;
+  displayUrl = displayUrl.replace(/(?:www\.)?roblox\.[a-zA-Z\.]+/i, 'www.roblox.com');
+  displayUrl = displayUrl.replace('https://', 'https//').replace('http://', 'http//');
 
   btn.disabled = true;
   btn.textContent = 'Processing...';
 
   try {
-    // Send the fixed URL to the API to generate a real is.gd short link
+    // Send the original API URL (which actually works) to get the shortlink
     const res = await fetch('/api/shorten', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -330,16 +328,7 @@ async function shorten() {
     const data = await res.json();
 
     if (data.shorturl) {
-      // 2. STRIP COLON: Format exactly as [https//...](short?/https//...)
-      // We use the FIXED url here so the text displays "roblox.com" normally.
-      let displayUrl = apiUrl;
-      if (displayUrl.startsWith('https://')) {
-          displayUrl = displayUrl.replace('https://', 'https//');
-      } else if (displayUrl.startsWith('http://')) {
-          displayUrl = displayUrl.replace('http://', 'http//');
-      }
-
-      // 3. BUILD STRING
+      // 3. BUILD STRING: [Disguised_URL](Short_URL?/Disguised_URL)
       const markdown = `[${displayUrl}](${data.shorturl}?/${displayUrl})`;
 
       result.className = 'result show';
